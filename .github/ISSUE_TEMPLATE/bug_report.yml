@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Dock Finder is not woking as expected.
+title: "[Bug]: "
+labels: ["type:bug", "needs-triage"]
+body:  
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a problem. Please fill in every required field.  
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what you saw and what you expected to see.
+    validations:
+      required: true  
+  - type: textarea
+    id: steps
+    attributes:
+      label:  Steps to reproduce
+      placeholder: 1. Open the map 2. Tap a dock 3. ...
+    validations:
+      required: true  
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Map
+        - Payments
+        - Account
+    validations:
+      required: true  
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - iOS
+        - Android
+        - Web  
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: e.g. 1.1.4
+  
