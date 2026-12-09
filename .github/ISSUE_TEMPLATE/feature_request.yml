@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an idea for Dock Finder.
+title: "[Feature]: "
+labels: ["type:feature", "needs-triage"]
+body: 
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: checkboxess
+    id: checks
+    attributes:
+      label: Before you submit
+      options: 
+        -label: I searched existing issues and this is not a duplicate.
+          required: true
