@@ -15,7 +15,7 @@ body:
       label: What would you like to happen?
     validations:
       required: true
-  - type: checkboxess
+  - type: checkboxes
     id: checks
     attributes:
       label: Before you submit
