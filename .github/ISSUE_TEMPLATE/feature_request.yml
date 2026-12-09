@@ -1,7 +1,7 @@
 name: Feature request
 description: Suggest an idea for Dock Finder.
 title: "[Feature]: "
-labels: ["type:feature", "needs-triage"]
+labels: ["type: feature", "needs-triage"]
 body: 
   - type: textarea
     id: problem
