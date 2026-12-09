@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Damaged dock or bike
+    url: https://example.com/report-damage
+    about: Report a damaged dock or bike to the operations team.
