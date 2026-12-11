@@ -1,0 +1,55 @@
+name: Triage bug reports
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    if: "contains(github.event.issue.labels.*.name, 'type: bug')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const sections = {};
+            for (const part of (issue.body || "").split(/^### /m).slice(1)) {
+              const [heading, ...rest] = part.split(/\r?\n/);
+              sections[heading.trim()] = rest.join("\n").trim();
+            }
+            const area = sections["Area"] || "";
+            const happened = sections["What happened?"] || "";
+            core.info(`Area: ${area}`);
+
+            const labels = [];
+            const areaLabel = `area: ${area.toLowerCase()}`;
+            try{
+              await github.rest.issues.getLabel({ ...context.repo, name: areaLabel });
+              labels.push(areaLabel);
+            } catch (error) {
+              if (error.status != 404) throw error;
+              core.warning(`No label named "${areaLabel}"`);
+            }
+            if (/charged|refund|payment (failed|declined)/i.test(happened)) {
+              labels.push("priority: high");
+            }
+
+            const issue_number = issue.number;
+            if (labels.length > 0) {
+              await github.rest.issues.addLabels({ ...context.repo, issue_number, labels })
+            }
+            const triaged = labels.include(areaLabel);
+            if (triaged && issue.labels.some(l => l.name === "needs-triage")) {
+              await github.rest.issues.removeLabel({ ...context.repo, issue_number, name: "needs-triage" });
+            }
+            const added = labels.length > 0 ? labels.join(", ") : "none";
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number,
+              body: `Automatic triage: area ${area || "unknown"}, labels added: ${added}.` + 
+                (triaged ? "" : " Needs manual triage."),
+            });
