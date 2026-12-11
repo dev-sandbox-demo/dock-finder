@@ -42,7 +42,7 @@ jobs:
             if (labels.length > 0) {
               await github.rest.issues.addLabels({ ...context.repo, issue_number, labels })
             }
-            const triaged = labels.include(areaLabel);
+            const triaged = labels.includes(areaLabel);
             if (triaged && issue.labels.some(l => l.name === "needs-triage")) {
               await github.rest.issues.removeLabel({ ...context.repo, issue_number, name: "needs-triage" });
             }
